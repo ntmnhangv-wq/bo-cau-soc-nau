@@ -1,7 +1,7 @@
 /* Service worker: dùng offline. Đổi VERSION mỗi lần cập nhật nội dung. */
-const VERSION = "v31";
+const VERSION = "v32";
 const SHELL = "bcsn-shell-" + VERSION;
-const AUDIO = "bcsn-audio-v1";
+const AUDIO = "bcsn-audio-v2"; // đổi số này khi thay file audio
 const ASSETS = [
  "./",
  "config.js",
@@ -60,7 +60,7 @@ self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("bcsn-shell-") && k !== SHELL).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => (k.startsWith("bcsn-shell-") && k !== SHELL) || (k.startsWith("bcsn-audio-") && k !== AUDIO)).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 async function rangeFromCache(req, res) {

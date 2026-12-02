@@ -66,7 +66,7 @@
   $("#lb").addEventListener("click", (e) => { if (e.target.id === "lb" || e.target.id === "lb-body") lbClose(); });
 
   /* ---------- phiên bản (sửa dòng này mỗi lần cập nhật; nhớ đổi VERSION trong sw.js cho khớp) ---------- */
-  const APP_VERSION = { v: "31", date: "02/12/2026", note: "Cập nhật Chương 2, 3, 5 và audio mới của Chương 3, 5" };
+  const APP_VERSION = { v: "32", date: "02/12/2026", note: "Sửa lỗi máy còn giữ audio cũ của Chương 3, 5" };
   (() => { const f = document.querySelector("footer"); if (f) f.insertAdjacentHTML("beforeend", `<div class="ver" title="${APP_VERSION.note}">Phiên bản ${APP_VERSION.v} · cập nhật ${APP_VERSION.date}</div>`); })();
 
   /* ---------- nền tối / sáng ---------- */
@@ -539,7 +539,7 @@
     const rafLoop = () => { if (!playing) return; syncImage(); requestAnimationFrame(rafLoop); };
     const loadTrack = (t) => {
       track = t; lastIdx = -1; lastP = -2; stopAudio(); setPlayUI(false); note.hidden = true;
-      au.src = "audio/" + t + "-" + n + ".mp3"; au.preload = "metadata"; au.playbackRate = S.speed; au.volume = S.vol;
+      au.src = "audio/" + t + "-" + n + ".mp3?v=2"; au.preload = "metadata"; au.playbackRate = S.speed; au.volume = S.vol;
       seek.value = 0; time.textContent = "0:00 / 0:00";
       $("#trk").textContent = t === "vi" ? "Việt" : "English";
     };
@@ -1093,11 +1093,11 @@
     if (!("caches" in window)) { note.textContent = "Trình duyệt này chưa hỗ trợ tải offline."; return; }
     btn.disabled = true; let ok = 0, miss = 0;
     try {
-      const c = await caches.open("bcsn-audio-v1");
+      const c = await caches.open("bcsn-audio-v2");
       const files = []; for (let i = 1; i <= 5; i++) files.push("audio/vi-" + i + ".mp3", "audio/en-" + i + ".mp3");
       for (const f of files) {
         note.textContent = "Đang tải… " + (ok + miss) + "/" + files.length;
-        try { const r = await fetch(f, { cache: "no-store" }); if (r.ok && (r.headers.get("content-type") || "").includes("audio")) { await c.put(f, r.clone()); ok++; } else miss++; } catch (e) { miss++; }
+        try { const r = await fetch(f + "?v=2", { cache: "no-store" }); if (r.ok && (r.headers.get("content-type") || "").includes("audio")) { await c.put(f, r.clone()); ok++; } else miss++; } catch (e) { miss++; }
       }
     } catch (e) {}
     note.textContent = "Đã tải " + ok + " audio." + (miss ? " " + miss + " file chưa có hoặc tải lỗi." : " Giờ có thể nghe offline!");
