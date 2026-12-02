@@ -27,6 +27,9 @@ window.BCSN = (function () {
     "Hẹn gặp lại, TP. Hồ Chí Minh! Bồ Câu và Sóc Nâu bên sông Sài Gòn",
     "Thử thách nhớ nhanh 1",
     "Thử thách nhớ nhanh 2",
+    "Khu tưởng niệm Chiến khu Đ – căn cứ cách mạng quan trọng của miền Đông Nam Bộ",
+    "Nhà tù Côn Đảo – Trại Phú Hải, biểu tượng của lòng yêu nước và ý chí kiên cường",
+    "Cảng Cái Mép – Thị Vải: cụm cảng nước sâu quan trọng của Việt Nam",
   ];
   const img = (n) => ({ src: "img/p" + String(n).padStart(2, "0") + ".jpg", alt: imgAlt[n - 1], n });
 
@@ -118,7 +121,7 @@ window.BCSN = (function () {
       en: "Highlight Destinations",
       desc: "Cùng hai người bạn ghé thăm những điểm đến đầy bất ngờ.",
       thumb: "img/p10.jpg",
-      images: [10, 11, 12, 13, 14, 15].map(img),
+      images: [10, 11, 12, 13, 14, 15, 25, 26].map(img),
       say: {
         vi: ["Sóc Nâu: “Hôm nay mình đi chơi ở đâu?”", "Bồ Câu: “Mỗi điểm đến đều có một câu chuyện. Đi cùng mình nhé!”"],
         en: ["Squirrel: “Where are we going today?”", "Pigeon: “Every destination tells a story. Come along!”"],
@@ -136,10 +139,19 @@ window.BCSN = (function () {
            "Ben Thanh Market has long been a familiar image of the city centre. Its market environment allows visitors to experience shopping, food and the lively rhythm of urban life."],
           ["Thảo Cầm Viên Sài Gòn là một không gian xanh và điểm tham quan lâu đời của thành phố. Năm 2022, UBND TP. Hồ Chí Minh ban hành quyết định công nhận Thảo Cầm Viên Sài Gòn là điểm du lịch. (Công Báo Hồ Chí Minh)",
            "Saigon Zoo and Botanical Gardens is a long-established green space and visitor attraction. In 2022, the Ho Chi Minh City People's Committee officially recognised it as a tourist site."],
+          ["Chiến khu Đ là căn cứ cách mạng quan trọng của miền Đông Nam Bộ trong hai cuộc kháng chiến chống Pháp và chống Mỹ. Khu tưởng niệm Chiến khu Đ nằm trên vùng đất Bình Dương trước đây, nay thuộc Thành phố Hồ Chí Minh. Công trình có diện tích khoảng 39,8 ha, với tượng đài trung tâm cao 46 m, được khánh thành ngày 28/6/2025. Đây là địa chỉ giáo dục truyền thống cách mạng, giúp thế hệ trẻ hiểu thêm về lịch sử, bồi dưỡng lòng yêu nước và biết ơn các thế hệ đi trước.",
+           "War Zone D was an important revolutionary base in southeastern Viet Nam during the resistance wars against France and the United States. The War Zone D Memorial is located in the former Binh Duong Province, now part of Ho Chi Minh City. It covers approximately 39.8 hectares, with a 46-metre-high central monument inaugurated on 28 June 2025. It is an important historical site that helps young people learn about history, develop patriotism and honour previous generations."],
+          ["Nhà tù Côn Đảo được thành lập năm 1862 và tồn tại suốt 113 năm (1862–1975). Nơi đây từng giam giữ nhiều chiến sĩ cách mạng và những người yêu nước Việt Nam. Khu di tích gồm nhiều địa điểm lịch sử như Trại Phú Hải, Trại Phú Sơn, Chuồng Cọp, Cầu tàu 914 và Nghĩa trang Hàng Dương. Năm 2012, Nhà tù Côn Đảo được xếp hạng Di tích quốc gia đặc biệt. Hiện nay, Nhà tù Côn Đảo thuộc đặc khu Côn Đảo, Thành phố Hồ Chí Minh, là biểu tượng của lòng yêu nước, tinh thần bất khuất và ý chí kiên cường của dân tộc Việt Nam.",
+           "Con Dao Prison was established in 1862 and operated for 113 years (1862–1975). It once held many Vietnamese revolutionary fighters and patriots. The historical complex includes Phu Hai Prison, Phu Son Prison, the Tiger Cages, Pier 914 and Hang Duong Cemetery. In 2012, Con Dao Prison was recognised as a Special National Monument. Today, Con Dao Prison is located in Con Dao Special Zone, Ho Chi Minh City. It is a symbol of patriotism, courage and the indomitable spirit of the Vietnamese people."],
           ["Những địa điểm này không chỉ là nơi chụp ảnh. Khi tìm hiểu câu chuyện phía sau mỗi địa danh, chúng ta có thể hiểu thêm về lịch sử, thiên nhiên, con người và sự phát triển của TP. Hồ Chí Minh.",
            "These destinations are more than places for taking photographs. Their stories help us discover the history, nature, people and development of Ho Chi Minh City."],
         ],
         sources: [
+          "Cục Di sản văn hóa – Di tích lịch sử Nhà tù Côn Đảo",
+          "Thủ tướng Chính phủ – Quyết định số 548/QĐ-TTg ngày 10/5/2012 về việc xếp hạng di tích quốc gia đặc biệt",
+          "NSSC TP. Hồ Chí Minh – Nhà tù Côn Đảo",
+          "Báo Nhân Dân – Khánh thành Tượng đài trung tâm Khu tưởng niệm Chiến khu Đ (28/6/2025)",
+          "Cổng thông tin Du lịch Bình Dương – Di tích lịch sử Chiến khu Đ",
           "Sở VH&TT TP. Hồ Chí Minh – Hành trình tìm hiểu Di tích Lịch sử Dinh Độc Lập",
           "HĐND TP. Hồ Chí Minh – Theo dấu chân Hồ Chí Minh tại Bến Nhà Rồng",
           "Ủy ban MTTQ Việt Nam TP. Hồ Chí Minh – Kỷ niệm hành trình từ Bến Nhà Rồng",
@@ -151,7 +163,7 @@ window.BCSN = (function () {
         ["architecture", "kiến trúc"], ["destination", "điểm đến"], ["tourist site", "điểm du lịch"],
       ],
       sync: {"vi": [[0, 0], [7.3, 2], [24.3, 3], [45.7, 4], [58.7, 5], [75.0, 1]], "en": [[0, 0], [6.9, 2], [21.6, 3], [44.4, 4], [54.5, 5], [66.9, 1]]},
-      ptimes: {"vi": [2.2, 7.3, 27.1, 48.5, 62.6, 75.0], "en": [2.0, 6.9, 21.6, 44.4, 54.5, 66.9]},
+      ptimes: {"vi": [2.2, 7.3, 27.1, 48.5, 62.6, 75.0, 75.0, 75.0], "en": [2.0, 6.9, 21.6, 44.4, 54.5, 66.9, 66.9, 66.9]},
       pdf: drive("1Ut3wVg5ROA8TL2FLpHa4PYGlDpABQ4TC"),
       driveAudio: { vi: drive("1WlTL_rpQjmBdUsrp44xVOfFT-nvOLdEd"), en: drive("1cwsdalIG0OPfJnjonK-sOQYOHYj9KhET") },
     },
@@ -200,7 +212,7 @@ window.BCSN = (function () {
       en: "Getting Around Ho Chi Minh City",
       desc: "Lên metro, đi xe buýt và ngắm thành phố từ dòng sông.",
       thumb: "img/p20.jpg",
-      images: [19, 20, 21].map(img),
+      images: [19, 20, 21, 27].map(img),
       say: {
         vi: ["Sóc Nâu: “Đi khám phá thành phố bằng gì bây giờ?”", "Bồ Câu: “Metro, xe buýt hay waterbus? Mỗi cách đi đều có điều thú vị!”"],
         en: ["Squirrel: “How shall we explore the city?”", "Pigeon: “By metro, bus or waterbus? Each way has something special!”"],
@@ -214,6 +226,8 @@ window.BCSN = (function () {
            "An important development in the city's public transport is Metro Line 1, Ben Thanh–Suoi Tien. According to the Ho Chi Minh City Management Authority for Urban Railways, the line is approximately 19.7 kilometres long, including about 2.6 kilometres underground and 17.1 kilometres elevated. It has 14 stations: 3 underground and 11 elevated. The route begins in the Ben Thanh area and ends at Long Binh Depot."],
           ["TP. Hồ Chí Minh còn là thành phố gắn với sông nước. Sông Sài Gòn và hệ thống sông, kênh rạch tạo điều kiện cho giao thông đường thủy. Đi tàu trên sông không chỉ là một cách di chuyển mà còn mang đến một góc nhìn khác về cảnh quan đô thị.",
            "Ho Chi Minh City is also closely connected with waterways. The Saigon River and the network of rivers and canals support water-based transportation. Travelling by boat also gives passengers a different view of the urban landscape."],
+          ["Cái Mép – Thị Vải là cụm cảng biển nước sâu quan trọng của Việt Nam, nằm trên vùng đất Bà Rịa – Vũng Tàu trước đây, nay thuộc Thành phố Hồ Chí Minh. Với hệ thống cảng hiện đại, nơi đây có khả năng tiếp nhận các tàu container cỡ lớn và vận chuyển hàng hóa trực tiếp đến châu Âu, châu Mỹ và nhiều quốc gia khác. Cụm cảng đóng vai trò quan trọng trong hoạt động xuất nhập khẩu, vận tải biển và phát triển kinh tế, góp phần đưa Thành phố Hồ Chí Minh trở thành trung tâm hàng hải và logistics quốc tế.",
+           "Cai Mep – Thi Vai is an important deep-water port complex in Viet Nam, located in the former Ba Ria – Vung Tau Province, now part of Ho Chi Minh City. With modern port facilities, it can accommodate large container ships and transport goods directly to Europe, the Americas and many other countries. The port complex plays an important role in imports, exports, maritime transport and economic development, helping Ho Chi Minh City become an international maritime and logistics hub."],
           ["Trong tương lai, hệ thống giao thông công cộng và đường sắt đô thị tiếp tục được phát triển. Quy hoạch đường sắt đô thị hướng tới mạng lưới các tuyến kết nối nhiều khu vực của thành phố.",
            "The city's public transport and urban railway systems continue to develop. Urban railway planning aims to create a wider network connecting different parts of the city."],
           ["Từ đường phố đến đường ray và dòng sông, mỗi phương tiện mang lại một cách khác nhau để quan sát và khám phá TP. Hồ Chí Minh.",
@@ -222,6 +236,7 @@ window.BCSN = (function () {
         sources: [
           "Ban Quản lý Đường sắt đô thị TP. Hồ Chí Minh – Tuyến Metro số 1 Bến Thành–Suối Tiên",
           "Ban Quản lý Đường sắt đô thị TP. Hồ Chí Minh – Quy hoạch hệ thống đường sắt đô thị",
+          "HĐND TP. Hồ Chí Minh – Cụm siêu cảng Cái Mép – Thị Vải – Cần Giờ hút các tập đoàn, hãng tàu hàng đầu thế giới (20/11/2026)",
         ],
       },
       vocab: [
@@ -229,26 +244,26 @@ window.BCSN = (function () {
         ["underground", "đi ngầm"], ["elevated", "đi trên cao"], ["waterway", "đường thủy"],
       ],
       sync: {"vi": [[0, 0], [16.2, 1], [43.4, 2], [58.7, 1], [71.2, 2]], "en": [[0, 0], [13.9, 1], [38.7, 2], [56.8, 1], [66.8, 2]]},
-      ptimes: {"vi": [2.8, 16.2, 43.4, 58.7, 71.2], "en": [2.0, 20.5, 42.9, 56.8, 66.8]},
+      ptimes: {"vi": [2.8, 16.2, 43.4, 58.7, 58.7, 71.2], "en": [2.0, 20.5, 42.9, 56.8, 56.8, 66.8]},
       pdf: drive("1eFHbhxuRpTm8q9DcI97GOQAonnMO6KQI"),
       driveAudio: { vi: drive("19QqP2xks7DgB5TkvpLTnXfwJOR9cTvdT"), en: drive("1HG8wqeFbpeaO71qnCVcMTIXEx04VaBuT") },
     },
   ];
 
-  /* Bộ đọc toàn bộ truyện: 24 tranh theo thứ tự */
+  /* Bộ đọc toàn bộ truyện: 27 tranh theo thứ tự (25, 26 thuộc Chương 3; 27 thuộc Chương 5) */
   const fullBook = [];
   const label = (n) => {
     if (n === 1) return "Bìa sách";
     if (n <= 3) return "Làm quen";
     if (n <= 8) return "Chương 1";
     if (n === 9) return "Chương 2";
-    if (n <= 15) return "Chương 3";
+    if (n <= 15 || n === 25 || n === 26) return "Chương 3";
     if (n <= 18) return "Chương 4";
-    if (n <= 21) return "Chương 5";
+    if (n <= 21 || n === 27) return "Chương 5";
     if (n === 22) return "Kết thúc hành trình";
     return "Thử thách nhớ nhanh";
   };
-  for (let n = 1; n <= 24; n++) fullBook.push(Object.assign(img(n), { label: label(n) }));
+  [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,25,26,16,17,18,19,20,21,27,22,23,24].forEach((n) => fullBook.push(Object.assign(img(n), { label: label(n) })));
 
   const quiz = [
     { ch: 1, q: "Ai gắn với dấu mốc lập phủ Gia Định năm 1698?", o: ["Nguyễn Hữu Cảnh", "Nguyễn Du", "Lê Quý Đôn", "Trần Hưng Đạo"], a: 0, e: "Nguyễn Hữu Cảnh lập phủ Gia Định năm 1698, một dấu mốc quan trọng của vùng đất Sài Gòn – Gia Định." },

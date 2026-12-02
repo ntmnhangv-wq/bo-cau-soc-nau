@@ -66,7 +66,7 @@
   $("#lb").addEventListener("click", (e) => { if (e.target.id === "lb" || e.target.id === "lb-body") lbClose(); });
 
   /* ---------- phiên bản (sửa dòng này mỗi lần cập nhật; nhớ đổi VERSION trong sw.js cho khớp) ---------- */
-  const APP_VERSION = { v: "29", date: "26/11/2026", note: "Ảnh thành tích có số huy hiệu; báo rõ khi chưa nhận được số huy hiệu" };
+  const APP_VERSION = { v: "30", date: "02/12/2026", note: "Cập nhật Chương 2, 3 (Chiến khu Đ, Côn Đảo) và 5 (cảng Cái Mép – Thị Vải)" };
   (() => { const f = document.querySelector("footer"); if (f) f.insertAdjacentHTML("beforeend", `<div class="ver" title="${APP_VERSION.note}">Phiên bản ${APP_VERSION.v} · cập nhật ${APP_VERSION.date}</div>`); })();
 
   /* ---------- nền tối / sáng ---------- */
@@ -601,7 +601,7 @@
 
   /* Đọc toàn bộ truyện */
   views.book = () => {
-    main.innerHTML = `<section class="view"><div class="title-wrap"><h1>Đọc toàn bộ truyện</h1><p class="note">24 trang tranh theo thứ tự cuốn sách.</p></div>
+    main.innerHTML = `<section class="view"><div class="title-wrap"><h1>Đọc toàn bộ truyện</h1><p class="note">27 trang tranh theo thứ tự cuốn sách.</p></div>
       ${viewerHTML("bv")}
       <div class="endnav" style="justify-content:center"><a class="btn alt" href="#/muc-luc">☰ Về mục lục</a><a class="btn" href="#/thu-thach">⭐ Thử thách</a></div></section>`;
     mountViewer("bv", D.fullBook, S.pos.book || 0, (i) => { S.pos.book = i; save(); });

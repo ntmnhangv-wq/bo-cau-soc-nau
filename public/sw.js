@@ -1,5 +1,5 @@
 /* Service worker: dùng offline. Đổi VERSION mỗi lần cập nhật nội dung. */
-const VERSION = "v29";
+const VERSION = "v30";
 const SHELL = "bcsn-shell-" + VERSION;
 const AUDIO = "bcsn-audio-v1";
 const ASSETS = [
@@ -45,6 +45,9 @@ const ASSETS = [
  "img/p22.jpg",
  "img/p23.jpg",
  "img/p24.jpg",
+ "img/p25.jpg",
+ "img/p26.jpg",
+ "img/p27.jpg",
  "img/poster.jpg",
  "img/soc.jpg",
  "index.html",
