@@ -66,7 +66,7 @@
   $("#lb").addEventListener("click", (e) => { if (e.target.id === "lb" || e.target.id === "lb-body") lbClose(); });
 
   /* ---------- phiên bản (sửa dòng này mỗi lần cập nhật; nhớ đổi VERSION trong sw.js cho khớp) ---------- */
-  const APP_VERSION = { v: "30", date: "02/12/2026", note: "Cập nhật Chương 2, 3 (Chiến khu Đ, Côn Đảo) và 5 (cảng Cái Mép – Thị Vải)" };
+  const APP_VERSION = { v: "31", date: "02/12/2026", note: "Cập nhật Chương 2, 3, 5 và audio mới của Chương 3, 5" };
   (() => { const f = document.querySelector("footer"); if (f) f.insertAdjacentHTML("beforeend", `<div class="ver" title="${APP_VERSION.note}">Phiên bản ${APP_VERSION.v} · cập nhật ${APP_VERSION.date}</div>`); })();
 
   /* ---------- nền tối / sáng ---------- */
