@@ -1,5 +1,5 @@
 /* Service worker: dùng offline. Đổi VERSION mỗi lần cập nhật nội dung. */
-const VERSION = "v32";
+const VERSION = "v32b";
 const SHELL = "bcsn-shell-" + VERSION;
 const AUDIO = "bcsn-audio-v2"; // đổi số này khi thay file audio
 const ASSETS = [
