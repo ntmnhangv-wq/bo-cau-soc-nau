@@ -903,7 +903,7 @@
       render(j);
     }
     function render(j) {
-      const dl = j.days || [], di = dl.findIndex((d) => String(d.d).slice(0, 5) === "26/10"), days = di >= 0 ? dl.slice(di, di + 7) : dl.slice(-7), mx = Math.max(1, ...days.map((d) => Math.max(d.v, d.p)));
+      const dl = j.days || [], days = dl.slice(-7), mx = Math.max(1, ...days.map((d) => Math.max(d.v, d.p)));
       const qs = D.quiz.map((q, i) => ({ i, ch: q.ch, q: q.q, p: j.perQ[i] })).filter((x) => x.p !== null);
       const hard = qs.slice().sort((a, b) => a.p - b.p).slice(0, 3);
       const chap = [1, 2, 3, 4, 5].map((c) => { const l = qs.filter((x) => x.ch === c); return { c, p: l.length ? Math.round(l.reduce((a, x) => a + x.p, 0) / l.length) : null }; });
@@ -921,7 +921,7 @@
           <div class="kpi"><b>${j.avgScore}</b><span>Điểm TB /10</span></div>
           <div class="kpi"><b>${j.rating.avg || "–"}★</b><span>${j.rating.n} đánh giá</span></div>
         </div>
-        <div class="card"><h3>📅 7 ngày (từ 26/10/2026)</h3><div class="dchart" role="img" aria-label="Biểu đồ lượt truy cập và lượt làm thử thách 7 ngày">${days.map((d) => `<div class="dc"><div class="dcb"><i class="v" style="height:${Math.round(100 * d.v / mx)}%" title="${d.v} lượt truy cập"></i><i class="p" style="height:${Math.round(100 * d.p / mx)}%" title="${d.p} lượt làm"></i></div><span>${esc(d.d.slice(0, 5))}</span></div>`).join("")}</div><p class="note legend"><i class="v"></i> Truy cập <i class="p"></i> Làm thử thách</p></div>
+        <div class="card"><h3>📅 7 ngày gần nhất${days.length ? " (" + esc(days[0].d.slice(0, 5)) + " – " + esc(days[days.length - 1].d.slice(0, 5)) + ")" : ""}</h3><div class="dchart" role="img" aria-label="Biểu đồ lượt truy cập và lượt làm thử thách 7 ngày">${days.map((d) => `<div class="dc"><div class="dcb"><i class="v" style="height:${Math.round(100 * d.v / mx)}%" title="${d.v} lượt truy cập"></i><i class="p" style="height:${Math.round(100 * d.p / mx)}%" title="${d.p} lượt làm"></i></div><span>${esc(d.d.slice(0, 5))}</span></div>`).join("")}</div><p class="note legend"><i class="v"></i> Truy cập <i class="p"></i> Làm thử thách</p></div>
         <div class="card"><h3>🎯 Phân bố điểm</h3>${bar(100 * bt[2] / bs, "8–10 điểm", bt[2] + " lượt", "g")}${bar(100 * bt[1] / bs, "5–7 điểm", bt[1] + " lượt", "y")}${bar(100 * bt[0] / bs, "Dưới 5", bt[0] + " lượt", "r")}<p class="note">Thời gian làm bài trung bình: ${mm(j.avgSec)}</p></div>
         <div class="card"><h3>📚 Tỉ lệ đúng theo chương</h3>${chap.map((c) => bar(c.p || 0, "Chương " + c.c, c.p === null ? "–" : c.p + "%", c.p !== null && c.p < 50 ? "r" : c.p !== null && c.p < 75 ? "y" : "g")).join("")}</div>
         ${hard.length ? `<div class="card"><h3>⚠️ Câu các bạn hay sai</h3><ol class="hardq">${hard.map((x) => `<li><b>${x.p}% đúng</b> · Chương ${x.ch}<br>${esc(x.q)}</li>`).join("")}</ol><p class="note">Gợi ý ôn lại các nội dung này trên lớp.</p></div>` : ""}

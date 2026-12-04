@@ -96,8 +96,8 @@ function admin_(pw) {
   if (hit) return JSON.parse(hit);
   const tz = 'Asia/Ho_Chi_Minh', fmt = function (d) { return Utilities.formatDate(d, tz, 'dd/MM'); };
   const day = {}, days = [];
-  const t0 = Utilities.parseDate('2026-10-26 12:00', tz, 'yyyy-MM-dd HH:mm').getTime();
-  for (let i = 0; i < 7; i++) { const k = fmt(new Date(t0 + i * 864e5)); day[k] = { d: k, v: 0, p: 0 }; days.push(k); }
+  const now = new Date().getTime(); // 7 ngày gần nhất, ngày cuối là hôm nay
+  for (let i = 6; i >= 0; i--) { const k = fmt(new Date(now - i * 864e5)); day[k] = { d: k, v: 0, p: 0 }; days.push(k); }
   const vs = sheet_(VISIT, VISIT_H), vn = vs.getLastRow() - 1, devs = {};
   if (vn > 0) vs.getRange(2, 1, vn, 2).getValues().forEach(function (r) { devs[r[1]] = 1; const k = r[0] instanceof Date ? fmt(r[0]) : ''; if (day[k]) day[k].v++; });
   const rs = sheet_(RATE, RATE_H), rn = rs.getLastRow() - 1, dist = [0, 0, 0, 0, 0]; let rsum = 0;
